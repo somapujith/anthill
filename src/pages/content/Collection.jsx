@@ -185,11 +185,12 @@ function EmptyState({ query, onClear }) {
 /* Portfolio: a sortable ledger on night, with a viewer that follows the row. */
 
 const SORTS = {
-  Year: (a, b) => b.year - a.year,
+  // Newest first; a company whose year is not recorded yet counts as new.
+  Year: (a, b) => (Number(b.year) || 9999) - (Number(a.year) || 9999),
   Name: (a, b) => a.title.localeCompare(b.title),
   Industry: (a, b) => a.category.localeCompare(b.category),
 };
-const companyAlt = (item) => `${item.title} brand creative`;
+const companyAlt = (item) => item.image?.alt || `${item.title} brand creative`;
 const logoOnly = (item) => item.path.includes("videoverse");
 
 function Portfolio({ items, query, setQuery, category, setCategory, matches, reset }) {
@@ -200,7 +201,7 @@ function Portfolio({ items, query, setQuery, category, setCategory, matches, res
   const list = [...matches].sort(SORTS[sort]);
   const current = list.find((i) => i.path === activePath) || list[0];
   const years = [];
-  const span = items.map((i) => Number(i.year));
+  const span = items.map((i) => Number(i.year)).filter(Boolean);
   for (let y = Math.min(...span); y <= Math.max(...span); y++) years.push(String(y));
   const shown = new Set(list.map((i) => i.path));
   return (

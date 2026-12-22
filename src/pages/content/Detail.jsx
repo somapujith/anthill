@@ -144,7 +144,7 @@ function companyFacts(blocks) {
   const facts = {};
   const used = new Set();
   blocks.forEach((b, i) => {
-    if (["Year Invested", "Industry", "Status"].includes(words(b)) && blocks[i + 1]) {
+    if (["Year Invested", "Industry", "Status", "Founder", "Founders"].includes(words(b)) && blocks[i + 1]) {
       facts[words(b)] = words(blocks[i + 1]);
       used.add(i);
       used.add(i + 1);
@@ -457,7 +457,9 @@ function PersonBody({ page, blocks, pathname, parent, family, name }) {
 
 function YearMap({ companies, pathname, name }) {
   const years = companies.map((c) => Number(c.facts["Year Invested"])).filter(Boolean);
-  if (!years.length) return null;
+  // Without a year of its own, this company has no place on the axis.
+  const own = companies.find((c) => c.path === pathname);
+  if (!years.length || !Number(own?.facts["Year Invested"])) return null;
   const axis = [];
   for (let y = Math.min(...years); y <= Math.max(...years); y++) axis.push(y);
   return (
@@ -467,7 +469,7 @@ function YearMap({ companies, pathname, name }) {
         <div className="dc-map-head">
           <h2 data-lines>Where {name} sits in the portfolio</h2>
           <p data-up>
-            {companies.length} company profiles, placed by the year Anthill
+            {years.length} company profiles, placed by the year Anthill
             invested.
           </p>
         </div>
@@ -505,13 +507,14 @@ function CompanyBody({ page, blocks, pathname, parent, name }) {
   const website = (page.links || []).find((l) => /Website Link/i.test(l.text));
   const companies = collection("/portfolio", "/portfolio/");
   const year = Number(facts["Year Invested"]);
+  const founders = facts.Founders || facts.Founder;
   const related = companies
     .filter((c) => c.path !== pathname)
     .map((c) => ({
       c,
       score:
         (c.facts.Industry === facts.Industry ? 0 : 100) +
-        Math.abs(Number(c.facts["Year Invested"]) - year),
+        (year && Number(c.facts["Year Invested"]) ? Math.abs(Number(c.facts["Year Invested"]) - year) : 0),
     }))
     .sort((a, b) => a.score - b.score)
     .slice(0, 3)
@@ -520,7 +523,7 @@ function CompanyBody({ page, blocks, pathname, parent, name }) {
   return (
     <>
       <section className="dc-band detail-night">
-        <div className="container dc-band-grid">
+        <div className={`container dc-band-grid${website ? "" : " dc-band-grid--full"}`}>
           <dl>
             {facts["Year Invested"] && (
               <div className="dc-fact dc-fact--year">
@@ -540,6 +543,19 @@ function CompanyBody({ page, blocks, pathname, parent, name }) {
                 <dd className="dc-status">
                   <span className="dc-status-dot" aria-hidden="true" />
                   {facts.Status}
+                </dd>
+              </div>
+            )}
+            {founders && (
+              <div className="dc-fact dc-fact--founders">
+                <dt>{facts.Founders ? "Founders" : "Founder"}</dt>
+                <dd>
+                  {founders.split(" and ").map((person, i) => (
+                    <span key={person}>
+                      {i > 0 && <span className="sr-only"> and </span>}
+                      {person}
+                    </span>
+                  ))}
                 </dd>
               </div>
             )}
@@ -577,7 +593,7 @@ function CompanyBody({ page, blocks, pathname, parent, name }) {
           <div className="dc-related-grid" data-stagger>
             {related.map((c) => (
               <MotionLink to={c.path} className="dc-card" key={c.path} whileTap={tap}>
-                <span className={`dc-card-photo${c.path.includes("videoverse") ? " dc-card-photo--light" : ""}`}>
+                <span className={`dc-card-photo${c.path.includes("videoverse") ? " dc-card-photo--light" : ""}${c.src?.startsWith("/brand/") ? " dc-card-photo--logo" : ""}`}>
                   {c.src && <img src={c.src} alt="" loading="lazy" />}
                 </span>
                 <span className="dc-card-meta">

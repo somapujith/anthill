@@ -1,0 +1,46 @@
+[
+  {
+    "slug": "anthropod",
+    "name": "Anthropod",
+    "industry": "Health",
+    "status": "Active",
+    "yearInvested": "2026",
+    "website": "",
+    "founders": [
+      "Punit Sar",
+      "Akhil Bajiya"
+    ],
+    "image": "/brand/portfolio/anthropod.png",
+    "description": "Anthropod helps hospitals recover lost revenue by automating the patient journey end to end, from first call to consultation to post-discharge, and is live across 20+ clients.",
+    "story": "Anthropod builds AI agents that carry a hospital's patients from the first call to life after discharge. When a call goes unanswered or a follow-up is missed, a hospital can lose both the patient and the revenue that comes with their care. Anthropod automates those steps, so enquiries become consultations and patients stay in touch with their care team after they go home. The platform is already live across more than 20 clients. Co-founders Punit Sar and Akhil Bajiya are building it for the full length of the patient journey, rather than for a single step at the front desk."
+  },
+  {
+    "slug": "nuevata",
+    "name": "Nuevata",
+    "industry": "Health",
+    "status": "Active",
+    "yearInvested": "2026",
+    "website": "",
+    "founders": [
+      "Prashanth Ray",
+      "Dr. Hema Anukula"
+    ],
+    "image": "/brand/portfolio/nuevata.png",
+    "description": "Nuevata is building the data layer for the operating room. Its headset IRIS captures surgery from the surgeon's view, and its AI platform MIRA turns that footage into a searchable video library, remote coaching and peer benchmarking.",
+    "story": "Nuevata is turning what surgeons see in the operating room into data they can learn from. Much of the skill in open surgery is visible only to the person performing it, and it is rarely recorded from that angle. IRIS, the company's head-worn 4K camera, captures the operation from the surgeon's own point of view. MIRA, its AI platform, is built to turn that footage into a video library that teams can search, use for remote coaching and compare with the work of their peers. Based in Hyderabad, Nuevata was founded by Prashanth Ray and Dr. Hema Anukula."
+  },
+  {
+    "slug": "forest-bloom",
+    "name": "Forest Bloom",
+    "industry": "Health",
+    "status": "Active",
+    "yearInvested": "2026",
+    "website": "",
+    "founders": [
+      "Dr Abhishek Dhawan"
+    ],
+    "image": "/brand/portfolio/forest-bloom.png",
+    "description": "Forest Bloom is an Indian AI medical technology company building VeinMate Assist, an AI-guided device for peripheral IV cannulation and blood sampling.",
+    "story": "Forest Bloom is using AI to make one of the most common procedures in medicine easier to get right. Placing an IV line or drawing blood depends on finding a suitable vein, which can be difficult and may take more than one attempt. VeinMate Assist, the device Forest Bloom is developing, is designed to guide clinicians through peripheral IV cannulation and blood sampling. The aim is to support the people who perform these procedures every day. The Indian medical technology company is led by its founder, Dr Abhishek Dhawan."
+  }
+]

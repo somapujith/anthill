@@ -56,6 +56,54 @@ const pages = Object.fromEntries(
       }),
     ]),
 );
+// Companies added to the portfolio after the site was captured. They live in their own file so the
+// archive stays exact, and take the shape of a captured company page here. yearInvested and website
+// are optional: leave them empty and the pages leave them out.
+const added = JSON.parse(fs.readFileSync("src/data/added-companies.json", "utf8"));
+const listing = pages["/portfolio"];
+const text = (value, type = "text") => ({ type, text: value });
+const newCards = [];
+const newLinks = [];
+for (const c of added) {
+  const path = `/portfolio/${c.slug}`;
+  if (pages[path]) throw new Error(`${path} is already in the captured archive`);
+  const image = { type: "image", src: c.image, alt: `${c.name} logo`, width: 1200, height: 800, local: c.image };
+  const fact = (label, value) => (value ? [text(label), text(value)] : []);
+  pages[path] = {
+    path,
+    title: c.name,
+    description: c.description,
+    blocks: [
+      image,
+      text(c.name, "h1"),
+      // The short description sits in the page header; the story fills the section below it.
+      text(c.description, "p"),
+      ...(c.story ? [text(c.story, "p")] : []),
+      ...fact("Year Invested", c.yearInvested),
+      ...fact("Industry", c.industry),
+      ...fact("Status", c.status),
+      ...fact(c.founders.length > 1 ? "Founders" : "Founder", c.founders.join(" and ")),
+    ],
+    links: [
+      { text: "View all", href: "/portfolio", target: "" },
+      ...(c.website ? [{ text: "Website Link", href: c.website, target: "_blank" }] : []),
+    ],
+    images: [image],
+    videos: [],
+    forms: [],
+    cards: [],
+  };
+  const link = { text: [c.yearInvested, c.name, c.industry].filter(Boolean).join(" "), href: path, target: "" };
+  newLinks.push(link);
+  newCards.push({
+    blocks: [...(c.yearInvested ? [text(c.yearInvested)] : []), text(c.name), text(c.industry), image],
+    images: [image],
+    links: [link],
+  });
+}
+listing.cards = [...newCards, ...listing.cards];
+listing.links = [...newLinks, ...listing.links];
+
 fs.writeFileSync(
   "src/data/view-content.json",
   JSON.stringify({

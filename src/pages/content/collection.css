@@ -466,6 +466,12 @@
   .pf-year {
     grid-area: year;
   }
+  .pf-year:empty {
+    display: none;
+  }
+  .pf-year:empty ~ .pf-industry {
+    grid-column: year / industry;
+  }
   .pf-industry {
     grid-area: industry;
   }

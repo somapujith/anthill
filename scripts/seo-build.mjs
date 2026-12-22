@@ -514,6 +514,7 @@ const buildDate = new Date().toISOString().slice(0, 10);
 // excluded on purpose: <lastmod> should only move when the page's content moves.
 function sourcesFor(route) {
   const files = ["src/data/site-content.json"];
+  if (route.startsWith("/portfolio")) files.push("src/data/added-companies.json");
   if (route === "/") files.push("src/pages/Home.jsx", "src/components/HomeHero.jsx", "src/data/deck-facts.js");
   else {
     files.push("src/pages/content/core.jsx");

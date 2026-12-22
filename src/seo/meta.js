@@ -190,6 +190,18 @@ export const DETAIL_COPY = {
   // Portfolio: a short descriptor for the title and a one-sentence summary written from each
   // company's own paragraph (the archive paragraphs are dated news copy). "Backed by Anthill
   // Ventures since <Year Invested>." is appended automatically when it fits.
+  "/portfolio/anthropod": {
+    descriptor: "hospital automation",
+    summary: "Anthropod helps hospitals recover lost revenue by automating the patient journey, from first call to post-discharge.",
+  },
+  "/portfolio/nuevata": {
+    descriptor: "surgical video AI",
+    summary: "Nuevata is building the data layer for the operating room, with a surgical headset and an AI video platform.",
+  },
+  "/portfolio/forest-bloom": {
+    descriptor: "AI IV access",
+    summary: "Forest Bloom is an Indian AI medical technology company building VeinMate Assist for IV lines and blood sampling.",
+  },
   "/portfolio/bold-care": {
     descriptor: "men's wellness brand",
     summary: "Bold Care is a men's wellness brand in India, pairing clinically validated products with discreet delivery.",
@@ -302,6 +314,9 @@ export const DETAIL_COPY = {
 // see docs/seo.md for how to refresh the table). Images outside the table are never used as share
 // images because their aspect ratio is unknown.
 const MEDIA_SIZES = {
+  "/brand/portfolio/anthropod.png": [1200, 800],
+  "/brand/portfolio/nuevata.png": [1200, 800],
+  "/brand/portfolio/forest-bloom.png": [1200, 800],
   "/media/13bf3b79b-6899a2ae5c03e1dc4e6e971e_boldcare.jpg": [1600, 1067],
   "/media/0533d1bb8-6899a269d29fc223a20aad16_Broadway-stories-Creative.jpg": [1600, 1067],
   "/media/978efea45-6899a279889bb95f7a49e511_deepholistics.jpg": [1600, 1067],
