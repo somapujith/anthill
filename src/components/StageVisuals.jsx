@@ -142,14 +142,15 @@ function Mentors() {
   );
 }
 
+// An archive logo is named by its file; a logo added later is given as a path under public/.
 const logoFiles = [
   ["broadway_logo"],
   ["rooter_logo"],
   ["erly_sign_logo", "square"],
-  ["sunday_everyday_logo"],
+  ["/brand/portfolio/anthropod-white.png"],
   ["boldcare_logo"],
-  ["safearth_logo"],
-  ["salud_logo", "tall"],
+  ["/brand/portfolio/forest-bloom-white.png"],
+  ["/brand/portfolio/nuevata-white.png"],
   ["ayurythm_logo"],
 ];
 
@@ -157,7 +158,7 @@ function Portfolio() {
   return (
     <div className="stage-logos">
       {logoFiles.map(([term, shape]) => {
-        const src = pageImage("/about", term);
+        const src = term.startsWith("/") ? term : pageImage("/about", term);
         if (!src) return null;
         return (
           <span key={term} data-rise className={shape ? `is-${shape}` : ""} aria-hidden="true">
