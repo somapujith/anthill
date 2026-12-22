@@ -8,7 +8,7 @@ const pages = {
   "/": home,
   "/about": {
     lead: "A decade in.",
-    lines: ["60 startups backed.", "$1B+ in follow-on capital.", "Ten countries reached.", "Still scaling."],
+    lines: ["60+ startups backed.", "$1B+ in follow-on capital.", "Ten countries reached.", "Still scaling."],
   },
   "/philosophy": {
     lead: "Scale with speed.",
@@ -20,7 +20,7 @@ const pages = {
   },
   "/portfolio": {
     lead: "Could you be next?",
-    lines: ["60 startups before you.", "$1B+ in follow-on capital.", "From health to media.", "Across ten countries."],
+    lines: ["60+ startups before you.", "$1B+ in follow-on capital.", "From health to media.", "Across ten countries."],
   },
   "/team": {
     lead: "Work with this team.",

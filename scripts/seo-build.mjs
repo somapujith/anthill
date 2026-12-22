@@ -638,8 +638,8 @@ function buildLlms(metaByRoute, snapshots, ordered, hasFull) {
   // Only facts that the deck module holds AND the rendered home page actually shows.
   const shown = (re) => !homeText || re.test(homeText);
   const facts = [];
-  if (DECK.portfolioCompanies && shown(new RegExp(`${DECK.portfolioCompanies} startups|startups backed ${DECK.portfolioCompanies}`, "i")))
-    facts.push(`${DECK.portfolioCompanies} startups backed`);
+  if (DECK.portfolioCompanies && shown(new RegExp(`${DECK.portfolioCompanies}\\+? startups|startups backed ${DECK.portfolioCompanies}`, "i")))
+    facts.push(`${DECK.portfolioCompanies}+ startups backed`);
   if (DECK.venturePartners && shown(new RegExp(`${DECK.venturePartners} (seasoned )?speed scalers|venture partners ${DECK.venturePartners}`, "i")))
     facts.push(`${DECK.venturePartners} venture partners (speed scalers)`);
 

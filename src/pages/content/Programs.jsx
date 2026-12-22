@@ -44,7 +44,7 @@ const LOGO_ALT = [
 const MOIC = `${DECK.grossMoic}x`;
 const DECK_METRICS = [
   [/^Increase in Invested Value/, MOIC, "Gross MOIC"],
-  [/^Portfolio Companies/, String(DECK.portfolioCompanies), "Portfolio Companies"],
+  [/^Portfolio Companies/, `${DECK.portfolioCompanies}+`, "Portfolio Companies"],
   [/^Distribution Channels/, DECK.marketAccessPartners, "Market Access Partners"],
   [/^Speed Scaling Mentors/, String(DECK.venturePartners), "Venture Partners"],
   [/^Exits, Avg IRR/, String(DECK.exits), `Exits, Avg IRR ${DECK.averageIrr}`],
@@ -62,7 +62,7 @@ const PROOF_FIGURES = {
   moic: `${DECK.grossMoic}X Gross MOIC`,
   exits: `${DECK.exits} Exits`,
   irr: `${DECK.averageIrr} IRR`,
-  companies: `${DECK.portfolioCompanies} Portfolio Companies`,
+  companies: `${DECK.portfolioCompanies}+ Portfolio Companies`,
   partners: `${DECK.venturePartners} Venture Partners`,
   access: `${DECK.marketAccessPartners} Market Access Partners`,
   raised: "$1B",

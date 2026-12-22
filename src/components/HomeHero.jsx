@@ -28,7 +28,7 @@ const outcomes = ["Healthier lives", "Sovereign tech", "Better city life"];
 const milestones = [
   { x: 0.07, to: 10, label: "Countries" },
   { x: 0.3, to: DECK.venturePartners, label: "Venture partners" },
-  { x: 0.53, to: DECK.portfolioCompanies, label: "Startups backed", end: true },
+  { x: 0.53, to: DECK.portfolioCompanies, suffix: "+", label: "Startups backed", end: true },
   { x: 0.755, to: 1, prefix: "$", suffix: "B+", label: "Follow-on capital", end: true },
   { x: 0.955, to: 1, suffix: "B", label: "People to reach", end: true, goal: true },
 ];

@@ -81,7 +81,7 @@ const routePreviews = {
       "/media/13bf3b79b-6899a2ae5c03e1dc4e6e971e_boldcare.jpg",
       "/media/3d937f380-6899a2bb39288fa31fdd77d3_Ikonz.jpg",
     ],
-    label: "60 startups backed",
+    label: "60+ startups backed",
     text: "Explore the companies in our portfolio across health, consumer, urban tech and media.",
   },
   "/speedscalers": {

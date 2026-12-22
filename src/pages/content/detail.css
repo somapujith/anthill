@@ -323,6 +323,7 @@
 }
 .detail--company .dc-band-grid--full {
   grid-template-columns: minmax(0, 1fr);
+  padding-right: clamp(22px, 5vw, 80px);
 }
 .detail--company .dc-band dl {
   display: grid;
@@ -1180,6 +1181,35 @@
 
 /* ---------- Responsive ---------- */
 
+/* Ten years need the full width: below this the names outgrow their columns, so the map stacks. */
+@media (max-width: 1179px) {
+  .detail--company .dc-years {
+    display: block;
+  }
+  .detail--company .dc-year {
+    display: grid;
+    grid-template-columns: 56px minmax(0, 1fr);
+    gap: 12px;
+    align-items: center;
+    padding-block: 10px;
+    border-top: 1px solid #ffffff24;
+  }
+  .detail--company .dc-year--empty,
+  .detail--company .dc-axis {
+    display: none;
+  }
+  .detail--company .dc-year ul {
+    order: 2;
+    grid-template-columns: repeat(auto-fit, minmax(128px, 1fr));
+  }
+  .detail--company .dc-year-label {
+    padding-top: 0;
+  }
+  .detail--company .dc-chip {
+    min-height: 56px;
+    align-items: center;
+  }
+}
 @media (max-width: 1100px) {
   .detail--article .ds-article {
     grid-template-columns: minmax(0, 1fr);
@@ -1252,32 +1282,6 @@
   }
   .detail--company .dc-card:first-child {
     grid-column: 1 / -1;
-  }
-  .detail--company .dc-years {
-    display: block;
-  }
-  .detail--company .dc-year {
-    display: grid;
-    grid-template-columns: 56px minmax(0, 1fr);
-    gap: 12px;
-    align-items: center;
-    padding-block: 10px;
-    border-top: 1px solid #ffffff24;
-  }
-  .detail--company .dc-year--empty,
-  .detail--company .dc-axis {
-    display: none;
-  }
-  .detail--company .dc-year ul {
-    order: 2;
-    grid-template-columns: repeat(auto-fit, minmax(128px, 1fr));
-  }
-  .detail--company .dc-year-label {
-    padding-top: 0;
-  }
-  .detail--company .dc-chip {
-    min-height: 56px;
-    align-items: center;
   }
   /* Page previews become a swipeable strip inside their own scroller. */
   .detail--playbook .pb-sheets {

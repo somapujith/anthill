@@ -295,7 +295,7 @@ function Philosophy() {
 
 function About() {
   const facts = [
-    [String(DECK.portfolioCompanies), "Startups backed"],
+    [`${DECK.portfolioCompanies}+`, "Startups backed"],
     ["10", "Countries"],
     ["$1B+", "Follow-on capital"],
     [String(DECK.venturePartners), "Venture partners"],

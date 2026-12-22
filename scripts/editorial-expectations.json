@@ -129,7 +129,7 @@
     {
       "route": "/",
       "source": "At Anthill, we accelerate innovation through speed-scaling investments. Our portfolio comprises over 80 breakthrough startups in health tech, climate solutions, urban innovation, and media across ten countries. Collectively, our portfolio companies have gone on to raise over $1 billion in follow-on capital, underscoring our drive for growth, success, and sector transformation.",
-      "replacement": "Anthill's portfolio includes 60 startups across ten countries. Together, these companies have raised over $1 billion in follow-on capital."
+      "replacement": "Anthill's portfolio includes 60+ startups across ten countries. Together, these companies have raised over $1 billion in follow-on capital."
     },
     {
       "route": "/",
@@ -316,7 +316,7 @@
     {
       "route": "/programs",
       "source": "81+",
-      "replacement": "60"
+      "replacement": "60+"
     },
     {
       "route": "/programs",
@@ -366,7 +366,7 @@
     {
       "route": "/programs",
       "source": "our 81 Portfolio Companies are backed by 50+ Speed Scaling Mentors and 100+ Distribution Channels",
-      "replacement": "our 60 Portfolio Companies are backed by 30 Venture Partners and 100+ Market Access Partners"
+      "replacement": "our 60+ Portfolio Companies are backed by 30 Venture Partners and 100+ Market Access Partners"
     },
     {
       "route": "/programs",

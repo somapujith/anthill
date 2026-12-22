@@ -33,7 +33,7 @@ const homeCopy = {
     "Consumer brands and platforms serving young India's urban lifestyles, with convenience, culture and sustainability in mind.",
   "By investing globally":
     "We connect founders with technology, markets and experienced operators across India, the US, Singapore, Sweden, Israel and Finland.",
-  "At Anthill,": `Anthill's portfolio includes ${DECK.portfolioCompanies} startups across ten countries. Together, these companies have raised over $1 billion in follow-on capital.`,
+  "At Anthill,": `Anthill's portfolio includes ${DECK.portfolioCompanies}+ startups across ten countries. Together, these companies have raised over $1 billion in follow-on capital.`,
   "To pitch your idea":
     "Share your pitch deck, traction, market opportunity and the team behind it. Tell us how you plan to grow and where Anthill can help.",
 };
