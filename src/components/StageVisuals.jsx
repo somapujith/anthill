@@ -167,7 +167,7 @@ function Portfolio() {
         );
       })}
       <p className="stage-logos-fact" data-rise>
-        <strong>{DECK.portfolioCompanies}</strong> <span>Startups backed</span>
+        <strong>{DECK.portfolioCompanies}+</strong> <span>Startups backed</span>
       </p>
     </div>
   );
